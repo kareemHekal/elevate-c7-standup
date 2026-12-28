@@ -184,7 +184,7 @@ async function postStandup(payload) {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const outerPad = 14;
-      const cardGap = 16;
+      const cardGap = 28;
       const minY = 68;
       const maxY = Math.max(minY, vh - guyH - 22);
 
