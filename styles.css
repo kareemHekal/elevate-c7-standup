@@ -45,6 +45,8 @@
 
   /* Header strip — Elevate Purple & White */
   .header {
+    position: relative;
+    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -389,6 +391,12 @@
     transition: background 0.25s ease, border-color 0.25s ease;
   }
 
+  .home-slot.box-stage {
+    overflow: hidden;
+    min-height: 208px;
+    padding: 44px 12px 16px;
+  }
+
   .home-slot.ready {
     border-style: solid;
     border-color: var(--purple);
@@ -426,12 +434,15 @@
     left: 0;
     top: 0;
     z-index: 9000;
-    transition: transform 0.85s cubic-bezier(0.25, 0.85, 0.35, 1);
   }
 
-  /* Ultra-slow sneaky tiptoe back toward the user's cursor! */
-  .galabiya-guy.roaming.creeping {
-    transition: transform 5.2s linear;
+  .galabiya-guy.roaming.tunneling {
+    z-index: 1;
+  }
+
+  /* Contained inside #homeSlot on mobile & narrow screens */
+  .galabiya-guy.box-dodging {
+    transition: transform 0.5s cubic-bezier(0.22, 1.12, 0.36, 1);
   }
 
   .galabiya-guy.creeping .leg-front {
@@ -466,12 +477,17 @@
   /* Speech Bubble above head */
   .taunt-bubble {
     position: absolute;
-    top: -60px;
-    white-space: nowrap;
+    bottom: calc(100% + 6px);
+    top: auto;
+    width: max-content;
+    max-width: 238px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.4;
     font-family: "Cairo", "Space Grotesk", "DM Sans", sans-serif;
     font-size: 13px;
     font-weight: 700;
-    padding: 6px 14px;
+    padding: 6px 13px;
     border-radius: 12px;
     background: var(--ink);
     color: #ffffff;
@@ -707,13 +723,15 @@
   }
 
   .galabiya-guy.roaming .legs-svg,
+  .galabiya-guy.box-dodging .legs-svg,
   .galabiya-guy.running .legs-svg,
   .galabiya-guy.creeping .legs-svg {
     opacity: 1;
     transform: scaleY(1);
   }
 
-  .galabiya-guy.face-left .legs-svg {
+  .galabiya-guy.face-left .legs-svg,
+  .galabiya-guy.box-dodging.face-left .legs-svg {
     transform: scaleY(1) scaleX(-1);
   }
 
@@ -764,8 +782,9 @@
     to   { transform: translateY(0) scale(1); opacity: 1; }
   }
 
-  /* Dust clouds left anywhere on the page while sprinting */
-  .page-dust {
+  /* Dust clouds left anywhere on the page (or inside #homeSlot on mobile) while sprinting */
+  .page-dust,
+  .box-dust {
     position: fixed;
     width: 16px;
     height: 16px;
@@ -775,6 +794,11 @@
     pointer-events: none;
     z-index: 850;
     animation: dustPoof 0.48s ease-out forwards;
+  }
+
+  .box-dust {
+    position: absolute;
+    z-index: 2;
   }
 
   @keyframes dustPoof {
@@ -962,6 +986,48 @@
   @keyframes confettiFall {
     0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
     100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+  }
+
+  @media (min-width: 1120px) and (max-width: 1320px) {
+    .galabiya-guy.roaming .galabiya-btn {
+      min-width: 198px;
+      padding: 18px 22px 16px;
+      font-size: 15.5px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .home-slot {
+      min-height: 214px;
+      padding: 46px 10px 16px;
+      overflow: hidden;
+    }
+    .galabiya-btn {
+      min-width: 156px;
+      padding: 15px 18px 14px;
+      font-size: 14.5px;
+    }
+    .sleeve-svg {
+      width: 30px;
+      height: 40px;
+    }
+    .head-top {
+      width: 100px;
+      height: 40px;
+    }
+    .chair-back {
+      width: 194px;
+      height: 50px;
+    }
+    .chair-svg {
+      width: 198px;
+      height: 38px;
+    }
+    .taunt-bubble {
+      max-width: 188px;
+      font-size: 12px;
+      padding: 5px 11px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
