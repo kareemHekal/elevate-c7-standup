@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elevate • Daily Standup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Brand & Session Info -->
+    <div class="header">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>Elevate Standup</span>
+      </div>
+      <div class="session-tags">
+        <span class="tag app" id="appBadge">Loading...</span>
+        <span class="tag" id="dateBadge">Today</span>
+      </div>
+    </div>
+
+    <!-- Peeking Mascot with Live Eye Tracking & Funny Reactions -->
+    <div class="mascot-bar">
+      <svg class="mascot-svg" id="mascotSvg" viewBox="0 0 72 62" fill="none" aria-hidden="true">
+        <rect x="6" y="10" width="60" height="52" rx="18" fill="#EDE9FE" stroke="#161124" stroke-width="2.8"/>
+        <path d="M36 10 L36 3" stroke="#161124" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="36" cy="3" r="3.4" fill="#6D28D9" stroke="#161124" stroke-width="2"/>
+        <circle cx="25" cy="31" r="6.5" fill="#FFFFFF" stroke="#161124" stroke-width="2.4"/>
+        <circle cx="47" cy="31" r="6.5" fill="#FFFFFF" stroke="#161124" stroke-width="2.4"/>
+        <circle id="pupilL" cx="25" cy="31" r="2.8" fill="#161124"/>
+        <circle id="pupilR" cx="47" cy="31" r="2.8" fill="#161124"/>
+        <circle cx="15" cy="39" r="3" fill="#A855F7" opacity="0.4"/>
+        <circle cx="57" cy="39" r="3" fill="#A855F7" opacity="0.4"/>
+        <path id="mMouthNormal" d="M29 45 Q36 51 43 45" stroke="#161124" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path id="mMouthSus" d="M29 47 L43 45" stroke="#161124" stroke-width="2.6" stroke-linecap="round" style="display:none"/>
+        <path id="mMouthHype" d="M27 43 Q36 54 45 43 Z" fill="#6D28D9" stroke="#161124" stroke-width="1.8" style="display:none"/>
+        <ellipse cx="16" cy="60" rx="7" ry="4" fill="#EDE9FE" stroke="#161124" stroke-width="2.4"/>
+        <ellipse cx="56" cy="60" rx="7" ry="4" fill="#EDE9FE" stroke="#161124" stroke-width="2.4"/>
+      </svg>
+
+      <div class="mascot-bubble" id="mascotBubble" dir="auto">
+        Ahlan ya handasa! Ready to confess what you actually coded today?
+      </div>
+    </div>
+
+    <!-- Main Form Sheet -->
+    <div class="sheet">
+      <div id="loading" class="loading-state">
+        <div class="loader-dots"><span></span><span></span><span></span></div>
+        <div>Loading teams &amp; standup sheet...</div>
+      </div>
+
+      <div id="formWrapper" style="display: none;">
+        <h1>Daily Standup Check-in</h1>
+        <p class="subtitle">
+          Pick your team, name, and sprint. Fill everything cleanly — El-Hajj Submit runs away from empty forms!
+        </p>
+
+        <form id="standupForm" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label><span>Team <span class="req-star">*</span></span></label>
+              <input type="hidden" id="team" value="" />
+              <div class="cselect" id="csTeam">
+                <button type="button" class="cselect-btn placeholder" id="csTeamBtn">
+                  <span id="csTeamText">Select your team</span>
+                  <svg class="cselect-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="cselect-menu" id="csTeamMenu"></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label><span>Sprint <span class="req-star">*</span></span></label>
+              <input type="hidden" id="sprint" value="" />
+              <div class="cselect" id="csSprint">
+                <button type="button" class="cselect-btn placeholder" id="csSprintBtn">
+                  <span id="csSprintText">Select sprint</span>
+                  <svg class="cselect-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="cselect-menu" id="csSprintMenu"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span>Your Name <span class="req-star">*</span></span></label>
+            <input type="hidden" id="student" value="" />
+            <input type="hidden" id="studentEmail" value="" />
+            <div class="cselect disabled" id="csStudent">
+              <button type="button" class="cselect-btn placeholder" id="csStudentBtn" disabled>
+                <span id="csStudentText">Pick a team first</span>
+                <svg class="cselect-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="cselect-menu" id="csStudentMenu"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="task"><span>Task Name <span class="req-star">*</span></span></label>
+            <span class="hint">Write the exact Jira task or feature you're working on.</span>
+            <input type="text" id="task" placeholder="e.g., Login Screen + Auth Cubit" required />
+          </div>
+
+          <div class="field">
+            <label for="progress"><span>Progress / Where did you reach? <span class="req-star">*</span></span></label>
+            <span class="hint">What real code did you ship today, and what % are you at?</span>
+            <textarea id="progress" placeholder="e.g., Finished Login UI & Retrofit repo (80%), wiring Cubit states next" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="blockers">
+              <span>Blockers</span>
+              <span class="badge-opt">Optional</span>
+            </label>
+            <span class="hint">Stuck on an API, bug, or teammate? Leave blank if none.</span>
+            <textarea id="blockers" placeholder="e.g., Waiting on token refresh endpoint / None"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="nextSteps"><span>Next Step &amp; Dependencies (التوابع) <span class="req-star">*</span></span></label>
+            <span class="hint">What's next, and which tasks or teammates depend on your work?</span>
+            <textarea id="nextSteps" placeholder="e.g., Open PR tonight so Team can merge Home screen" required></textarea>
+          </div>
+
+          <!-- Home Slot for THE GALABIYA BUTTON HUMAN -->
+          <div class="home-slot" id="homeSlot">
+            <div class="missing-ghost" id="missingGhost">
+              💨 He ran away in his Galabiya! Finish the required fields to bring him back with tea.
+            </div>
+
+            <div class="galabiya-guy" id="galabiyaGuy">
+              <div class="taunt-bubble" id="tauntBubble" dir="auto">كمّل الفورم الأول يا هندسة!</div>
+
+              <!-- Head + Eyes + Taqiyah + Cute Egyptian Mustache peeking from TOP of the button! -->
+              <svg class="head-top" viewBox="0 0 118 46" fill="none" aria-hidden="true">
+                <!-- Cute ears -->
+                <circle cx="24" cy="29" r="6" fill="#F6CCA3" stroke="#161124" stroke-width="2.4"/>
+                <circle cx="94" cy="29" r="6" fill="#F6CCA3" stroke="#161124" stroke-width="2.4"/>
+                <!-- Warm rounded head dome sitting snugly on the button collar -->
+                <path d="M26 46 L26 24 C26 10, 92 10, 92 24 L92 46 Z" fill="#F6CCA3" stroke="#161124" stroke-width="2.6"/>
+                <!-- Traditional Egyptian Taqiyah cap -->
+                <path d="M32 18 C32 5, 86 5, 86 18 Z" fill="#FFFFFF" stroke="#161124" stroke-width="2.5"/>
+                <path d="M35 15 L83 15" stroke="#6D28D9" stroke-width="2.4" stroke-dasharray="5 3"/>
+
+                <!-- Panicked Eyes & Sweating Expression (when incomplete / running) -->
+                <g class="eyes-panic">
+                  <path d="M36 21 L49 19" stroke="#161124" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M82 21 L69 19" stroke="#161124" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="46" cy="29" r="7" fill="#FFFFFF" stroke="#161124" stroke-width="2.3"/>
+                  <circle cx="72" cy="29" r="7" fill="#FFFFFF" stroke="#161124" stroke-width="2.3"/>
+                  <circle cx="48" cy="29" r="2.8" fill="#161124"/>
+                  <circle cx="74" cy="29" r="2.8" fill="#161124"/>
+                  <circle cx="49" cy="27.8" r="1" fill="#FFFFFF"/>
+                  <circle cx="75" cy="27.8" r="1" fill="#FFFFFF"/>
+                  <!-- Little Egyptian mustache -->
+                  <path d="M47 39 Q53 35 59 38 Q65 35 71 39" stroke="#161124" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <!-- Sweat drop -->
+                  <path d="M104 11 C107.5 16 107.5 19.5 104 19.5 C100.5 19.5 100.5 16 104 11 Z" fill="#38BDF8" stroke="#161124" stroke-width="1.6"/>
+                </g>
+
+                <!-- Relaxed Happy Chilling Eyes (when complete & sipping tea!) -->
+                <g class="eyes-chill">
+                  <path d="M38 22 Q46 18 53 22" stroke="#161124" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                  <path d="M65 22 Q72 18 80 22" stroke="#161124" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                  <!-- Blissful closed smiling eyes -->
+                  <path d="M39 30 Q46 24 53 30" stroke="#161124" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <path d="M65 30 Q72 24 79 30" stroke="#161124" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <!-- Rosy cheeks -->
+                  <circle cx="34" cy="34" r="3.2" fill="#A855F7" opacity="0.4"/>
+                  <circle cx="84" cy="34" r="3.2" fill="#A855F7" opacity="0.4"/>
+                  <!-- Mustache + relaxed smile -->
+                  <path d="M47 38 Q53 35 59 37.5 Q65 35 71 38" stroke="#161124" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+                  <path d="M53 41 Q59 45 65 41" stroke="#161124" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+                </g>
+              </svg>
+
+              <!-- Body Row: Chair Backrest + Galabiya Sleeves + BIG Rectangular Galabiya Button + Tea Hand! -->
+              <div class="body-row">
+                <div class="chair-back" aria-hidden="true"></div>
+
+                <!-- Left Galabiya Sleeve -->
+                <svg class="sleeve-svg sleeve-left" viewBox="0 0 38 48" fill="none" aria-hidden="true">
+                  <path class="sleeve-cloth" d="M35 10 L11 17 L7 33 L32 34 Z" fill="#FFFDF7" stroke="#161124" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path class="sleeve-trim" d="M11 17 L7 33" stroke="#6D28D9" stroke-width="3.2"/>
+                  <circle cx="8" cy="25" r="5" fill="#F6CCA3" stroke="#161124" stroke-width="2.2"/>
+                </svg>
+
+                <!-- THE BIG RECTANGULAR GALABIYA BUTTON ITSELF -->
+                <button type="submit" form="standupForm" class="galabiya-btn" id="submitBtn">
+                  <!-- Traditional Galabiya V-neck collar & stitched buttons -->
+                  <svg class="galabiya-collar" viewBox="0 0 44 17" fill="none" aria-hidden="true">
+                    <path d="M8 0 L22 10 L36 0" stroke="#6D28D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="22" y1="10" x2="22" y2="17" stroke="#6D28D9" stroke-width="2.2"/>
+                    <circle cx="22" cy="13.5" r="1.5" fill="#161124"/>
+                  </svg>
+
+                  <span id="btnLabel">Submit Standup</span>
+                  <span class="galabiya-hem" aria-hidden="true"></span>
+                </button>
+
+                <!-- Right Galabiya Sleeve (while running) -->
+                <svg class="sleeve-svg sleeve-right" viewBox="0 0 38 48" fill="none" aria-hidden="true">
+                  <path class="sleeve-cloth" d="M3 10 L27 17 L31 33 L6 34 Z" fill="#FFFDF7" stroke="#161124" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path class="sleeve-trim" d="M27 17 L31 33" stroke="#6D28D9" stroke-width="3.2"/>
+                  <circle cx="30" cy="25" r="5" fill="#F6CCA3" stroke="#161124" stroke-width="2.2"/>
+                </svg>
+
+                <!-- Right Arm Holding Steaming Glass of Egyptian Tea (when Chilling & Ready!) -->
+                <svg class="tea-arm" viewBox="0 0 60 62" fill="none" aria-hidden="true">
+                  <!-- Rising steam curls -->
+                  <path class="steam" d="M37 16 Q34 10 38 5" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                  <path class="steam steam-2" d="M45 17 Q48 11 44 6" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                  <!-- Purple Galabiya sleeve raised -->
+                  <path d="M2 34 L24 29 L27 44 L4 47 Z" fill="#6D28D9" stroke="#161124" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M24 29 L27 44" stroke="#EDE9FE" stroke-width="3"/>
+                  <!-- Hand holding tea glass -->
+                  <circle cx="28" cy="36" r="5.5" fill="#F6CCA3" stroke="#161124" stroke-width="2.2"/>
+                  <!-- Little metal tea spoon sticking out -->
+                  <line x1="42" y1="24" x2="48" y2="14" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+                  <!-- Egyptian Glass of Shay (كوباية شاي خمسينة!) -->
+                  <path d="M30 22 L50 22 L47 46 L33 46 Z" fill="#FFFFFF" stroke="#161124" stroke-width="2.4" stroke-linejoin="round"/>
+                  <path d="M31.8 29 L48.2 29 L46.2 44.5 L33.8 44.5 Z" fill="#B45309"/>
+                  <path d="M33 29 L47 29" stroke="#F59E0B" stroke-width="2.2"/>
+                  <!-- Little glass handle -->
+                  <path d="M49 27 C56 27, 56 39, 48 39" stroke="#161124" stroke-width="2.4" fill="none"/>
+                </svg>
+              </div>
+
+              <!-- Directional Side-Profile Walking/Running Legs in Shibshib (7-8-7-8 gait!) -->
+              <svg class="legs-svg" viewBox="0 0 112 42" fill="none" aria-hidden="true">
+                <!-- Back Leg (slightly darker for 3D depth) -->
+                <g class="leg-back">
+                  <path d="M48 2 L58 17 L50 32" stroke="#312e81" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="46" y="30" width="20" height="7.5" rx="3.8" fill="#4c1d95" stroke="#161124" stroke-width="2.2"/>
+                  <path d="M53 30 Q58 25 63 30" stroke="#c4b5fd" stroke-width="2" fill="none"/>
+                </g>
+                <!-- Front Leg -->
+                <g class="leg-front">
+                  <path d="M60 2 L70 17 L62 32" stroke="#161124" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="58" y="30" width="20" height="7.5" rx="3.8" fill="#6D28D9" stroke="#161124" stroke-width="2.2"/>
+                  <path d="M65 30 Q70 25 75 30" stroke="#EDE9FE" stroke-width="2" fill="none"/>
+                </g>
+              </svg>
+
+              <!-- Cozy Wooden Ahwa Chair underneath the Rectangular Galabiya Button (when Ready & Chilling!) -->
+              <svg class="chair-svg" viewBox="0 0 246 46" fill="none" aria-hidden="true">
+                <!-- Seat cushion & wooden frame -->
+                <rect x="8" y="6" width="230" height="13" rx="6" fill="#D97706" stroke="#161124" stroke-width="2.6"/>
+                <rect x="18" y="3" width="210" height="6" rx="3" fill="#DDD6FE" stroke="#161124" stroke-width="2"/>
+                <!-- Chair wooden legs -->
+                <rect x="22" y="19" width="11" height="24" rx="3" fill="#92400E" stroke="#161124" stroke-width="2.4"/>
+                <rect x="213" y="19" width="11" height="24" rx="3" fill="#92400E" stroke="#161124" stroke-width="2.4"/>
+                <!-- Crossbar -->
+                <rect x="33" y="29" width="180" height="6" rx="2" fill="#B45309" stroke="#161124" stroke-width="2.2"/>
+                <!-- Relaxed feet in shibshib resting under the chair -->
+                <ellipse cx="102" cy="38" rx="12" ry="5.5" fill="#6D28D9" stroke="#161124" stroke-width="2.3"/>
+                <ellipse cx="144" cy="38" rx="12" ry="5.5" fill="#6D28D9" stroke="#161124" stroke-width="2.3"/>
+              </svg>
+            </div>
+          </div>
+        </form>
+
+        <div id="errBanner" class="err-banner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blocking Confirmation Receipt Modal (stays locked until page refresh!) -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="stamp">ATTENDANCE MARKED ✓</div>
+      <h2 class="modal-title" id="modalTitle">Standup Locked In!</h2>
+      <p class="modal-msg" id="modalMsg">Your update is recorded. Kareem's AI is reviewing your progress right now.</p>
+
+      <div class="receipt">
+        <div class="rec-line">
+          <span class="rec-k">Student</span>
+          <span class="rec-v" id="recStudent">—</span>
+        </div>
+        <div class="rec-line">
+          <span class="rec-k">Team &amp; Sprint</span>
+          <span class="rec-v" id="recTeamSprint">—</span>
+        </div>
+        <div class="rec-line">
+          <span class="rec-k">Submitted At</span>
+          <span class="rec-v" id="recTime">—</span>
+        </div>
+        <div class="rec-line">
+          <span class="rec-k">Status</span>
+          <span class="rec-v green">Attended</span>
+        </div>
+      </div>
+
+      <p class="lock-hint">You survived today's standup! You can close this tab, or hit Refresh to submit another update.</p>
+      <button type="button" class="refresh-btn" id="refreshBtn">Refresh Page</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

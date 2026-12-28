@@ -1,0 +1,972 @@
+:root {
+    --paper: #faf8ff;
+    --card: #ffffff;
+    --ink: #161124;
+    --ink-soft: #4c4663;
+    --ink-muted: #6e6885;
+    --purple: #6d28d9;
+    --purple-bright: #7c3aed;
+    --purple-deep: #4c1d95;
+    --purple-soft: #ede9fe;
+    --purple-tint: #f5f3ff;
+    --galabiya: #fffdf7;
+    --mint: #16a34a;
+    --mint-soft: #dcfce7;
+    --coral: #e11d48;
+    --coral-soft: #ffe4e6;
+    --tea: #b45309;
+    --wood: #a16207;
+    --wood-light: #d97706;
+    --shadow: 4px 4px 0px #161124;
+    --shadow-sm: 3px 3px 0px #161124;
+    --shadow-lg: 7px 7px 0px #161124;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--paper);
+    background-image: radial-gradient(#ddd6fe 1.15px, transparent 1.15px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 24px 14px 56px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 620px;
+    align-self: flex-start;
+  }
+
+  /* Header strip — Elevate Purple & White */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--purple);
+    color: #ffffff;
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    padding: 6px 14px;
+    box-shadow: var(--shadow-sm);
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--ink);
+  }
+
+  .session-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .tag.app {
+    background: var(--purple-soft);
+    color: var(--purple-deep);
+  }
+
+  /* Peeking Mascot Bar */
+  .mascot-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: -2px;
+    padding: 0 14px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .mascot-svg {
+    width: 72px;
+    height: 62px;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .mascot-bubble {
+    background: var(--card);
+    border: 2.5px solid var(--ink);
+    border-radius: 16px 16px 16px 4px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    unicode-bidi: plaintext;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 10px;
+    flex: 1;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .mascot-bubble.pop { transform: translateY(-2px); }
+  .mascot-bubble.warn { background: #fef3c7; }
+  .mascot-bubble.hype { background: var(--purple-soft); color: var(--purple-deep); }
+
+  /* Main Form Card */
+  .sheet {
+    background: var(--card);
+    border: 2.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 26px 24px 26px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    margin: 0 0 4px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--purple-deep);
+  }
+
+  .subtitle {
+    margin: 0 0 22px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 540px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .sheet { padding: 20px 16px 22px; }
+    .mascot-bar { padding: 0 6px; gap: 10px; }
+    .mascot-svg { width: 60px; height: 52px; }
+  }
+
+  .field { margin-bottom: 16px; }
+
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .req-star { color: var(--coral); margin-left: 3px; }
+
+  .badge-opt {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--purple-deep);
+    background: var(--purple-tint);
+    border: 1.5px solid #c4b5fd;
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+
+  .hint {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  select, input[type="text"], textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 11px;
+    border: 2px solid var(--ink);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 500;
+    outline: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+
+  /* Custom Tactile Dropdown (fixes Linux/iframe native <select> clipping!) */
+  .cselect {
+    position: relative;
+    width: 100%;
+  }
+
+  .cselect.open {
+    z-index: 200;
+  }
+
+  .cselect-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    border: 2px solid var(--ink);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+
+  .cselect-btn.placeholder {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .cselect.open .cselect-btn,
+  .cselect-btn:focus {
+    background: var(--purple-tint);
+    border-color: var(--purple);
+    box-shadow: 3px 3px 0 var(--purple);
+    transform: translate(-1px, -1px);
+  }
+
+  .cselect.disabled .cselect-btn {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .cselect-arrow {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.16s ease;
+  }
+
+  .cselect.open .cselect-arrow {
+    transform: rotate(180deg);
+  }
+
+  .cselect-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    background: #ffffff;
+    border: 2.2px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 5px;
+    max-height: 270px;
+    overflow-y: auto;
+    z-index: 60;
+  }
+
+  .cselect.open .cselect-menu {
+    display: block;
+  }
+
+  .cselect-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 11px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.8px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.1s ease;
+  }
+
+  .cselect-opt:hover {
+    background: var(--purple-soft);
+    color: var(--purple-deep);
+  }
+
+  .cselect-opt.active {
+    background: var(--purple);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .field.shake .cselect-btn {
+    border-color: var(--coral);
+    background: #fff1f2;
+    animation: fieldShake 0.3s ease;
+  }
+
+  select:focus, input[type="text"]:focus, textarea:focus {
+    background: var(--purple-tint);
+    border-color: var(--purple);
+    box-shadow: 3px 3px 0 var(--purple);
+    transform: translate(-1px, -1px);
+  }
+
+  select:disabled {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  textarea { resize: vertical; min-height: 76px; }
+
+  .field.shake select,
+  .field.shake input,
+  .field.shake textarea {
+    border-color: var(--coral);
+    background: #fff1f2;
+    animation: fieldShake 0.3s ease;
+  }
+
+  @keyframes fieldShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* ==============================================================
+     BUTTON HOME SLOT + FULL-PAGE ROAMING GALABIYA BUTTON CHARACTER
+     ============================================================== */
+  .home-slot {
+    position: relative;
+    min-height: 158px;
+    margin-top: 18px;
+    border-radius: 16px;
+    border: 2px dashed #c4b5fd;
+    background: var(--purple-tint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 12px 18px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .home-slot.ready {
+    border-style: solid;
+    border-color: var(--purple);
+    background: linear-gradient(180deg, #faf8ff 0%, #ede9fe 100%);
+  }
+
+  .missing-ghost {
+    display: none;
+    text-align: center;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    padding: 8px 14px;
+  }
+
+  .home-slot.escaped .missing-ghost {
+    display: block;
+  }
+
+  /* THE GALABIYA BUTTON HUMAN */
+  .galabiya-guy {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    z-index: 900;
+    will-change: transform;
+  }
+
+  .galabiya-guy.roaming {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 9000;
+    transition: transform 0.85s cubic-bezier(0.25, 0.85, 0.35, 1);
+  }
+
+  /* Ultra-slow sneaky tiptoe back toward the user's cursor! */
+  .galabiya-guy.roaming.creeping {
+    transition: transform 5.2s linear;
+  }
+
+  .galabiya-guy.creeping .leg-front {
+    animation: walkA 0.85s infinite alternate ease-in-out;
+  }
+
+  .galabiya-guy.creeping .leg-back {
+    animation: walkB 0.85s infinite alternate ease-in-out;
+  }
+
+  .galabiya-guy.creeping .galabiya-btn {
+    animation: walkBob 0.85s infinite alternate ease-in-out;
+  }
+
+  @keyframes walkA {
+    0%   { transform: rotate(-20deg) translateY(-1px); }
+    50%  { transform: rotate(0deg) translateY(0px); }
+    100% { transform: rotate(20deg) translateY(-1px); }
+  }
+
+  @keyframes walkB {
+    0%   { transform: rotate(20deg) translateY(-1px); }
+    50%  { transform: rotate(0deg) translateY(0px); }
+    100% { transform: rotate(-20deg) translateY(-1px); }
+  }
+
+  @keyframes walkBob {
+    from { transform: translateY(0px) rotate(-0.8deg); }
+    to   { transform: translateY(-2px) rotate(0.8deg); }
+  }
+
+  /* Speech Bubble above head */
+  .taunt-bubble {
+    position: absolute;
+    top: -60px;
+    white-space: nowrap;
+    font-family: "Cairo", "Space Grotesk", "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #ffffff;
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 rgba(22, 17, 36, 0.25);
+    unicode-bidi: plaintext;
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+    z-index: 12;
+  }
+
+  .taunt-bubble.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .galabiya-guy.chilling .taunt-bubble {
+    background: var(--purple-deep);
+    color: #ffffff;
+  }
+
+  /* Head + Eyes + Taqiyah peeking cleanly from the TOP of the Galabiya button */
+  .head-top {
+    position: relative;
+    width: 118px;
+    height: 46px;
+    margin-bottom: -6px;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .eyes-chill { display: none; }
+  .eyes-panic { display: block; }
+  .galabiya-guy.chilling .eyes-chill { display: block; }
+  .galabiya-guy.chilling .eyes-panic { display: none; }
+
+  /* Body Row: Left Sleeve + BIG Rectangular Galabiya Button + Right Sleeve/Tea! */
+  .body-row {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  /* Chair backrest peeking behind the button ONLY when chilling */
+  .chair-back {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    transform: translateX(-50%);
+    width: 244px;
+    height: 60px;
+    border-radius: 14px 14px 4px 4px;
+    background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+    border: 2.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .galabiya-guy.chilling .chair-back {
+    display: block;
+    animation: chairPop 0.3s cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+
+  /* Wide Galabiya sleeves */
+  .sleeve-svg {
+    position: relative;
+    width: 38px;
+    height: 48px;
+    pointer-events: none;
+    z-index: 4;
+    transition: transform 0.25s ease, opacity 0.15s ease;
+  }
+
+  .sleeve-left {
+    margin-right: -8px;
+    transform-origin: 32px 16px;
+  }
+
+  .sleeve-right {
+    margin-left: -8px;
+    transform-origin: 6px 16px;
+  }
+
+  /* Smoother, more readable flail animations */
+  .galabiya-guy.running .sleeve-left {
+    animation: flailL 0.24s infinite alternate ease-in-out;
+  }
+
+  .galabiya-guy.running .sleeve-right {
+    animation: flailR 0.24s infinite alternate ease-in-out;
+  }
+
+  @keyframes flailL {
+    from { transform: rotate(-28deg); }
+    to   { transform: rotate(20deg); }
+  }
+
+  @keyframes flailR {
+    from { transform: rotate(28deg); }
+    to   { transform: rotate(-20deg); }
+  }
+
+  /* Tea hand ONLY visible when chilling! */
+  .tea-arm {
+    display: none;
+    position: relative;
+    width: 60px;
+    height: 62px;
+    margin-left: -10px;
+    margin-top: -12px;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .galabiya-guy.chilling .sleeve-right { display: none; }
+  .galabiya-guy.chilling .tea-arm { display: block; }
+  .galabiya-guy.chilling .sleeve-left { transform: rotate(-4deg); }
+  .galabiya-guy.chilling .sleeve-cloth { fill: #6d28d9; }
+  .galabiya-guy.chilling .sleeve-trim { stroke: #ede9fe; }
+
+  /* Steam rising gently from the Egyptian tea glass */
+  .steam {
+    animation: steamRise 1.7s infinite ease-in-out;
+    transform-origin: center;
+  }
+  .steam-2 { animation-delay: 0.6s; }
+
+  @keyframes steamRise {
+    0%   { opacity: 0.2; transform: translateY(3px); }
+    50%  { opacity: 0.9; transform: translateY(-2px); }
+    100% { opacity: 0.15; transform: translateY(-6px); }
+  }
+
+  /* THE BIG RECTANGULAR GALABIYA BUTTON */
+  .galabiya-btn {
+    position: relative;
+    min-width: 224px;
+    padding: 20px 28px 18px;
+    border-radius: 14px 14px 18px 18px;
+    border: 2.8px solid var(--ink);
+    background: var(--galabiya);
+    color: var(--ink);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    z-index: 5;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  /* Galabiya embroidered V-placket collar at top center of the button */
+  .galabiya-collar {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 17px;
+    pointer-events: none;
+  }
+
+  /* Bottom purple embroidered trim on Galabiya hem */
+  .galabiya-hem {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: repeating-linear-gradient(90deg, var(--purple) 0 10px, #c4b5fd 10px 16px);
+    border-top: 1.8px solid var(--ink);
+    pointer-events: none;
+  }
+
+  .galabiya-guy.chilling .galabiya-btn {
+    background: var(--purple);
+    color: #ffffff;
+    box-shadow: 0 4px 0 var(--ink);
+  }
+
+  .galabiya-guy.chilling .galabiya-collar path,
+  .galabiya-guy.chilling .galabiya-collar line {
+    stroke: #ede9fe;
+  }
+
+  .galabiya-guy.chilling .galabiya-collar circle {
+    fill: #ffffff;
+  }
+
+  .galabiya-guy.chilling .galabiya-hem {
+    background: repeating-linear-gradient(90deg, #ffffff 0 10px, #ddd6fe 10px 16px);
+  }
+
+  .galabiya-guy.chilling .galabiya-btn:hover:not(:disabled) {
+    background: var(--purple-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--ink);
+  }
+
+  .galabiya-btn:disabled {
+    opacity: 0.78;
+    cursor: wait;
+  }
+
+  .galabiya-guy.running .galabiya-btn {
+    animation: bodySprint 0.22s infinite alternate ease-in-out;
+  }
+
+  @keyframes bodySprint {
+    from { transform: translateY(0px) rotate(-2deg); }
+    to   { transform: translateY(-4px) rotate(2deg); }
+  }
+
+  /* Side-profile walking & running legs (true 7-8-7-8 directional stride!) */
+  .legs-svg {
+    width: 112px;
+    height: 42px;
+    margin-top: -4px;
+    opacity: 0;
+    transform: scaleY(0.15);
+    transform-origin: top center;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .galabiya-guy.roaming .legs-svg,
+  .galabiya-guy.running .legs-svg,
+  .galabiya-guy.creeping .legs-svg {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .galabiya-guy.face-left .legs-svg {
+    transform: scaleY(1) scaleX(-1);
+  }
+
+  .galabiya-guy.chilling .legs-svg {
+    display: none;
+  }
+
+  .leg-back  { transform-origin: 48px 2px; }
+  .leg-front { transform-origin: 60px 2px; }
+
+  .galabiya-guy.running .leg-front {
+    animation: strideA 0.24s infinite alternate ease-in-out;
+  }
+
+  .galabiya-guy.running .leg-back {
+    animation: strideB 0.24s infinite alternate ease-in-out;
+  }
+
+  @keyframes strideA {
+    0%   { transform: rotate(-34deg) translateY(-2px); }
+    50%  { transform: rotate(0deg) translateY(0px); }
+    100% { transform: rotate(34deg) translateY(-1px); }
+  }
+
+  @keyframes strideB {
+    0%   { transform: rotate(34deg) translateY(-1px); }
+    50%  { transform: rotate(0deg) translateY(0px); }
+    100% { transform: rotate(-34deg) translateY(-2px); }
+  }
+
+  /* Cozy Wooden Chair underneath the button when CHILLING! */
+  .chair-svg {
+    display: none;
+    width: 246px;
+    height: 46px;
+    margin-top: -7px;
+    pointer-events: none;
+    z-index: 3;
+    animation: chairPop 0.3s cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+
+  .galabiya-guy.chilling .chair-svg {
+    display: block;
+  }
+
+  @keyframes chairPop {
+    from { transform: translateY(10px) scale(0.92); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  /* Dust clouds left anywhere on the page while sprinting */
+  .page-dust {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ede9fe;
+    border: 2px solid #8b5cf6;
+    pointer-events: none;
+    z-index: 850;
+    animation: dustPoof 0.48s ease-out forwards;
+  }
+
+  @keyframes dustPoof {
+    0%   { transform: scale(0.5); opacity: 0.95; }
+    100% { transform: scale(2.2) translateY(-12px); opacity: 0; }
+  }
+
+  /* Error banner */
+  .err-banner {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    background: var(--coral-soft);
+    color: #9f1239;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .err-banner.show { display: block; }
+
+  /* Loading state */
+  .loading-state {
+    text-align: center;
+    padding: 44px 12px;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .loader-dots {
+    display: inline-flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .loader-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--purple);
+    animation: bounceDot 0.55s infinite alternate;
+  }
+
+  .loader-dots span:nth-child(2) { background: #a78bfa; animation-delay: 0.15s; }
+  .loader-dots span:nth-child(3) { background: #ffffff; animation-delay: 0.3s; }
+
+  @keyframes bounceDot {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-8px); }
+  }
+
+  /* ==============================================================
+     BLOCKING RECEIPT POPUP MODAL (LOCKED UNTIL PAGE REFRESH!)
+     ============================================================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 17, 36, 0.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 22px;
+    padding: 28px 24px 24px;
+    box-shadow: 9px 9px 0 var(--ink);
+    text-align: center;
+    animation: popModal 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+    z-index: 2;
+  }
+
+  @keyframes popModal {
+    from { transform: translateY(18px) scale(0.92); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .stamp {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 2.5px solid #15803d;
+    border-radius: 8px;
+    color: #15803d;
+    background: var(--mint-soft);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    transform: rotate(-4deg);
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    margin: 0 0 6px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--purple-deep);
+  }
+
+  .modal-msg {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .receipt {
+    text-align: left;
+    background: #ffffff;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    font-size: 13.5px;
+  }
+
+  .rec-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+  }
+
+  .rec-line + .rec-line { border-top: 1.5px dashed #ddd6fe; }
+  .rec-k { color: var(--ink-muted); font-weight: 600; }
+  .rec-v { font-weight: 700; text-align: right; }
+  .rec-v.green { color: #15803d; }
+
+  .lock-hint {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+    font-weight: 500;
+  }
+
+  .refresh-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2.5px solid var(--ink);
+    background: var(--purple);
+    color: #ffffff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .refresh-btn:hover {
+    background: var(--purple-bright);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -16px;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--ink);
+    pointer-events: none;
+    animation: confettiFall 1.8s ease-out forwards;
+  }
+
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .galabiya-guy, .leg-l, .leg-r, .sleeve-left, .sleeve-right, .galabiya-btn, .steam, .confetti-piece {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
